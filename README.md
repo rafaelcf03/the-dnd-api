@@ -1,12 +1,12 @@
 # D&D Character Sheet API
 
-API de referência para criação de fichas de personagem de D&D, suportando as edições **2014 (5e)** e **2024 (5.5e)**.
+Reference API for creating D&D character sheets, supporting both the **2014 (5e)** and **2024 (5.5e)** editions.
 
 ## Tech Stack
 
 - **Python 3.11** + **FastAPI**
 - **GraphQL** via Graphene 3
-- **MongoDB 7** com Beanie (ODM async)
+- **MongoDB 7** with Beanie (async ODM)
 - **Docker** + **Docker Compose**
 
 ## Quick Start
@@ -16,20 +16,20 @@ cp .env.example .env
 docker compose up --build -d
 ```
 
-### Seed do banco de dados
+### Seed the Database
 
 ```bash
 docker compose exec api python -m scripts.seed_db
 ```
 
-### Endpoints GraphQL
+### GraphQL Endpoints
 
-| Edição | URL                            | GraphiQL (browser) |
-|--------|--------------------------------|---------------------|
-| 2014   | `http://localhost:8000/api/5e/`    | GET no browser      |
-| 2024   | `http://localhost:8000/api/5_5e/`  | GET no browser      |
+| Edition | URL                                | GraphiQL (browser)  |
+|---------|------------------------------------|---------------------|
+| 2014    | `http://localhost:8000/api/5e/`    | GET in browser      |
+| 2024    | `http://localhost:8000/api/5_5e/`  | GET in browser      |
 
-### Exemplo de query
+### Example Query
 
 ```graphql
 {
@@ -48,7 +48,7 @@ docker compose exec api python -m scripts.seed_db
 }
 ```
 
-## Estrutura do Projeto
+## Project Structure
 
 ```
 dnd-api/
@@ -59,8 +59,8 @@ dnd-api/
 │   ├── models/            # Beanie Documents
 │   └── graphql/           # Schema, types, queries
 ├── scripts/
-│   └── seed_db.py         # Popular banco via JSON
-├── seed/                  # Dados estáticos por edição
+│   └── seed_db.py         # Populate database via JSON
+├── seed/                  # Static data by edition
 ├── docker-compose.yml
 └── Dockerfile
 ```
